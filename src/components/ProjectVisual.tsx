@@ -92,6 +92,43 @@ export function ProjectVisual({ kind, large = false }: { kind: Kind; large?: boo
           </div>
         </div>
       );
+    case "notes":
+      return (
+        <div className={`${box} flex-col gap-2.5 sm:gap-3 ${large ? "sm:[zoom:1.6]" : ""}`} aria-hidden="true">
+          <div className="flex items-center justify-between gap-3">
+            <span className={label}>minhas notas</span>
+            <span className="rounded-md bg-white px-2 py-1 font-mono text-[10px] text-paper-muted sm:text-xs">⌘O buscar</span>
+          </div>
+          <div className="grid min-h-0 flex-1 grid-cols-3 gap-2 sm:gap-3">
+            <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-white p-2.5">
+              <div className="flex flex-1 items-center justify-center gap-1">
+                {["#a5d8ff", "#b2f2bb", "#ffd8a8"].map((c, i) => (
+                  <span key={c} className="flex items-center gap-1">
+                    {i > 0 && <span className="h-px w-2 bg-ink sm:w-3" />}
+                    <span className="h-4 w-5 rounded-sm border border-ink sm:h-6 sm:w-8" style={{ background: c }} />
+                  </span>
+                ))}
+              </div>
+              <span className={`truncate ${large ? "text-sm sm:text-lg" : "text-[11px] sm:text-[13px]"}`}>Roadmap</span>
+            </div>
+            <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-white p-2.5">
+              <div className="grid flex-1 grid-cols-2 gap-1">
+                {["#ffec99", "#ffc9c9", "#b2f2bb", "#d0bfff"].map((c) => (
+                  <span key={c} className="rounded-sm" style={{ background: c }} />
+                ))}
+              </div>
+              <span className={`truncate ${large ? "text-sm sm:text-lg" : "text-[11px] sm:text-[13px]"}`}>Ideias</span>
+            </div>
+            <div className="flex min-h-0 flex-col gap-2 rounded-xl bg-white p-2.5">
+              <div className="flex flex-1 flex-col justify-center gap-1.5 font-mono text-[10px] sm:text-xs">
+                <span className="w-fit rounded-sm border border-ink px-1.5 py-0.5">pauta</span>
+                <span className="text-[#2563eb] underline">@Roadmap</span>
+              </div>
+              <span className={`truncate ${large ? "text-sm sm:text-lg" : "text-[11px] sm:text-[13px]"}`}>Hoje</span>
+            </div>
+          </div>
+        </div>
+      );
     case "wallet":
       return (
         <div className={`${box} items-center gap-5 ${large ? "justify-center sm:gap-12 sm:[zoom:1.5]" : ""}`} aria-hidden="true">
