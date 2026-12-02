@@ -98,6 +98,20 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
           </section>
         </div>
 
+        {project.evolution && (
+          <section className="flex flex-col gap-4 border-t border-line pt-10">
+            <h2 className="font-mono text-sm text-signal">Desde o protótipo</h2>
+            <ul className="grid gap-3 md:grid-cols-2 md:gap-x-12">
+              {project.evolution.map((e) => (
+                <li key={e} className="flex gap-3 text-base leading-relaxed sm:text-lg">
+                  <span aria-hidden="true" className="mt-[0.6em] h-1.5 w-1.5 flex-none rounded-full bg-signal" />
+                  {e}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <Link
           href={`/projetos/${next.slug}`}
           data-cursor="Próximo"

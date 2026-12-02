@@ -1,4 +1,4 @@
-export type ProjectVisual = "data" | "travel" | "climate" | "robot" | "wallet" | "auth";
+export type ProjectVisual = "data" | "travel" | "climate" | "robot" | "notes" | "wallet" | "auth";
 
 export type Project = {
   slug: string;
@@ -12,6 +12,8 @@ export type Project = {
   highlights: string[];
   stack: string[];
   visual: ProjectVisual;
+  /** What changed after the first version, for projects that kept evolving. */
+  evolution?: string[];
   links?: { label: string; href: string }[];
 };
 
@@ -83,6 +85,39 @@ export const projects: Project[] = [
     highlights: ["Controle remoto do robô pelo aplicativo", "Uma base de código para várias plataformas"],
     stack: ["Mobile", "Multiplataforma"],
     visual: "robot",
+  },
+  {
+    slug: "excalidraw-notes",
+    title: "Excalidraw Notes",
+    org: "Projeto pessoal",
+    period: "2026 — hoje",
+    role: "Desenvolvimento completo",
+    summary: "App de notas visuais construído em cima do Excalidraw, com galeria, busca e apresentações, tudo salvo localmente.",
+    problem:
+      "Um quadro solto do Excalidraw não é um caderno: não dá para organizar as notas, achar qualquer coisa em segundos nem apresentar direto do desenho sem depender de nuvem.",
+    solution:
+      "Um fork do Excalidraw (open source, licença MIT) que vira um app de notas: galeria com pastas, busca rápida e apresentações, salvos num SQLite local e também como app de macOS.",
+    highlights: [
+      "Galeria com pastas, favoritas, notas diárias e miniatura de cada desenho",
+      "Tudo local num banco SQLite, sem conta nem servidor de terceiros, também como app de macOS (Electron)",
+      "API local em camadas (domínio, aplicação, infraestrutura e HTTP), usada pela interface, por scripts e por agentes de IA",
+      "Testes automatizados e CI no GitHub Actions",
+      "Continua recebendo as atualizações do Excalidraw oficial, a quem vai todo o crédito do editor",
+    ],
+    evolution: [
+      "Apresentações: cada frame do desenho vira um slide, com reordenação arrastando, início no slide atual e export em PDF",
+      "Busca rápida em todas as notas, pelo título e pelo texto dos desenhos, com atalho configurável e \"hoje\" abrindo a nota do dia",
+      "Seleção de várias notas na galeria de uma vez e notas favoritas",
+      "API reorganizada em camadas, com testes cobrindo todas as rotas",
+      "Detecção de conflito quando a mesma nota é editada em duas janelas, com opção de recarregar, salvar como cópia ou manter a sua",
+      "Backup: exportar e importar o banco de notas inteiro nas Configurações",
+      "Links entre notas com @nome-da-nota, que continuam funcionando se a nota for renomeada",
+      "Voltar e avançar entre as notas abertas, como num navegador, pelo teclado ou pelos botões laterais do mouse",
+      "Endereços escritos nas notas viram links que abrem no navegador com Cmd+clique",
+    ],
+    stack: ["TypeScript", "React", "Node.js", "SQLite", "Electron", "GitHub Actions"],
+    visual: "notes",
+    links: [{ label: "Ver código no GitHub", href: "https://github.com/LucassSantoss/excalidraw" }],
   },
   {
     slug: "investments-wallet",
